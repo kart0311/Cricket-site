@@ -62,7 +62,10 @@ async function download() {
             if (etag) writeFileSync(etagFile, etag);
             return zip;
         } catch (e) {
-            if (attempt >= 5) throw e;
+            if (attempt >= 5) {
+                if (existsSync(zip) && readFileSync(zip).subarray(0, 2).toString() === 'PK') { log('Giving up on a fresh download; using the copy from the last good run.'); return zip; }
+                throw e;
+            }
             log(String(e.message || e), '- retrying in', attempt * 10, 's');
             await new Promise((r) => setTimeout(r, attempt * 10000));
         }
