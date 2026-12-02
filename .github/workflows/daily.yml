@@ -69,6 +69,10 @@ jobs:
       - name: Check the numbers still add up
         run: node refresh/selftest.mjs
 
+      - name: Cross-check numbers across screens (report only)
+        continue-on-error: true
+        run: node refresh/crosscheck.mjs
+
       - name: Build the page
         run: node build.mjs
 
