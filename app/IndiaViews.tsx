@@ -327,7 +327,7 @@ export function IndiaCountry({ Selector }: any) {
             onChange={(v: number) => { setOpp(v); setOpen(false); setAll(false); setLead(false); }}
             options={OPPONENTS.map((o) => ({ value: o, label: TEAMS[o], searchText: CODE[o] }))} />
         <Quick title="Popular" items={OPPONENTS.slice(0, 6).map((o) => ({ key: String(o), label: TEAMS[o], on: o === opp, go: () => { setOpp(o); setAll(false); setLead(false); } }))} />
-        <div className="crx-hero"><div className="crx-heroname">India v {TEAMS[opp]}</div>
+        <div className="crx-hero"><div className="crx-heroname crx-noabbr">India v {TEAMS[opp]}</div>
             {first && <div className="crx-herosub">{plural(allTests.length, 'Test')} · {yearOf(first.d)}{last && yearOf(last.d) !== yearOf(first.d) ? '–' + yearOf(last.d) : ''}{tied > 0 ? ` · ${tied} tied` : ''}</div>}</div>
         <Pills label="Where played" cls="crx-matchupmodes" value={where} onChange={(v) => { setWhere(v); setAll(false); }} items={[['all', 'All'], ['home', 'In India'], ['away', 'Away']]} />
         {tests.length === 0 ? <Hint>No Tests in this selection.</Hint> : <>

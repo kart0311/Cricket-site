@@ -39,7 +39,7 @@ function Selector({ label, value, options, open, onToggle, onChange, sort = true
     return countryView(<div className={'crx-sel' + (half ? ' crx-sel-half' : '') + (tone ? ' crx-t-' + tone : '')} data-selector={label} ref={rootRef}>
         <button type="button" className={'crx-selbtn' + ((current || value != null) ? ' crx-filled' : '')} onClick={() => { setQ(''); onToggle(); }} aria-expanded={open} aria-haspopup="dialog" aria-label={label}>
             <span className="crx-sellabel">{label}</span>
-            <span className={'crx-selvalue' + (!current && value == null ? ' crx-selph' : '')}>{current ? current.label : (value != null ? value : (placeholder || 'Select'))}</span>
+            <span className={'crx-noabbr crx-selvalue' + (!current && value == null ? ' crx-selph' : '')}>{current ? current.label : (value != null ? value : (placeholder || 'Select'))}</span>
             <span className="crx-chev">{open ? '−' : '+'}</span>
         </button>
         {open && <>
@@ -61,7 +61,7 @@ function Selector({ label, value, options, open, onToggle, onChange, sort = true
                     countryView(<button key={o.value} type="button"
                         className={'crx-opt' + (o.value === value ? ' crx-opton' : '')}
                         onClick={() => pick(o.value)}>
-                        <span>{o.label}</span>
+                        <span className="crx-noabbr">{o.label}</span>
                         {o.value === value && <span className="crx-optcheck">✓</span>}
                     </button>))}
                     {filtered.length === 0 && <div className="crx-optnone">No matching option</div>}
